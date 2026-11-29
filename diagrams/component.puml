@@ -1,0 +1,33 @@
+@startuml component
+skinparam componentStyle rectangle
+
+node "InfinityFree (Apache, HTTPS)" {
+  artifact ".htaccess\n(HTTPS redirect, 404, headers)" as HT
+  folder "public_html" {
+    component "HTML pages\nindex · education · activities\nprojects · plans · contact · 404" as Pages
+    component "css/style.css" as CSS
+    component "js/i18n.js\nLanguage engine" as I18N
+    component "js/main.js\nMenu · Form validation · mailto" as Main
+    component "js/lang/en.js" as EN
+    component "js/lang/ru.js" as RU
+    component "js/lang/kk.js" as KK
+    folder "assets/img" as IMG
+  }
+}
+
+node "Visitor's browser" {
+  database "localStorage\n(lang)" as LS
+  component "Mail client" as Mail
+}
+
+Pages --> CSS : styles
+Pages --> I18N : <script>
+Pages --> Main : <script>
+Pages --> IMG : <img alt>
+I18N --> EN
+I18N --> RU
+I18N --> KK
+I18N --> LS : read/write lang
+Main --> Mail : mailto: URL
+HT ..> Pages : serves / redirects
+@enduml

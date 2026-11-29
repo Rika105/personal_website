@@ -1,0 +1,33 @@
+@startuml sequence-language-switch
+actor Visitor
+participant "Browser" as B
+participant "i18n.js" as I
+participant "js/lang/*.js\n(dictionaries)" as D
+database "localStorage" as LS
+
+Visitor -> B : open /education.html
+B -> I : DOMContentLoaded
+I -> B : read ?lang= from URL
+alt no ?lang parameter
+  I -> LS : getItem("lang")
+  LS --> I : "ru" | null
+  alt null
+    I -> B : navigator.language
+  end
+end
+I -> D : get dictionary(lang)
+D --> I : { key: text }
+I -> B : set textContent of [data-i18n]\nset <html lang>, <title>, meta description
+I -> B : mark switcher button aria-pressed
+
+Visitor -> B : click "KK"
+B -> I : onSwitch("kk")
+I -> LS : setItem("lang","kk")
+I -> D : get dictionary("kk")
+D --> I : { key: text }
+alt key missing
+  I -> D : fallback to en[key]
+end
+I -> B : re-apply texts, lang="kk",\nupdate internal links ?lang=kk
+B --> Visitor : same page, now in Kazakh
+@enduml
