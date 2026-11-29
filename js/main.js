@@ -55,6 +55,22 @@
     els.forEach(function (el) { io.observe(el); });
   }
 
+  // Skills tags (Projects page)
+  function renderSkills() {
+    var box = document.getElementById("skills-tags");
+    if (!box) return;
+    var lang = document.documentElement.lang || "en";
+    var dict = window.I18N || {};
+    var skills = (dict[lang] && dict[lang]["skills"]) || (dict.en && dict.en["skills"]) || "";
+    while (box.firstChild) box.removeChild(box.firstChild);
+    skills.split(",").forEach(function (s) {
+      var span = document.createElement("span");
+      span.className = "tag";
+      span.textContent = s.trim();
+      box.appendChild(span);
+    });
+  }
+
   // Contact form validation + mailto
   function initContactForm() {
     var form = document.getElementById("contact-form");
@@ -150,6 +166,8 @@
     initNav();
     initReveal();
     initContactForm();
+    renderSkills();
+    document.addEventListener("langchange", renderSkills);
   }
 
   if (document.readyState === "loading") {

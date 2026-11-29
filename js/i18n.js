@@ -1,3 +1,4 @@
+document.documentElement.classList.add("js");
 (function () {
   "use strict";
   var I18N = window.I18N || {};
@@ -36,7 +37,10 @@
     var titleKey = document.body.getAttribute("data-title-key");
     if (titleKey) {
       var name = t("site.name", lang);
-      document.title = titleKey === "home" ? name : t(titleKey, lang) + " — " + name;
+      var title = titleKey === "home" ? name : t(titleKey, lang) + " — " + name;
+      document.title = title;
+      var ogTitle = document.querySelector('meta[property="og:title"]');
+      if (ogTitle) ogTitle.setAttribute("content", title);
     }
 
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
@@ -59,12 +63,18 @@
       if (!href) return;
       if (a.getAttribute("target") === "_blank") return;
       if (/^(https?:|mailto:|tel:|#)/i.test(href)) return;
-      var hashIdx = href.indexOf("#");
-      var hash = hashIdx !== -1 ? href.substring(hashIdx) : "";
-      var url = hashIdx !== -1 ? href.substring(0, hashIdx) : href;
-      if (!url) return;
-      var sep = url.indexOf("?") !== -1 ? "&" : "?";
-      a.setAttribute("href", url + sep + "lang=" + lang + hash);
+      if (!a.hasAttribute("data-base-href")) {
+        a.setAttribute("data-base-href", href);
+      }
+      var base = a.getAttribute("data-base-href");
+      try {
+        var u = new URL(base, location.href);
+        u.searchParams.set("lang", lang);
+        var rel = u.pathname.substring(u.pathname.lastIndexOf("/") + 1) + u.search + u.hash;
+        a.setAttribute("href", rel);
+      } catch (e) {
+        a.setAttribute("href", base);
+      }
     });
 
     document.querySelectorAll(".lang-switch button").forEach(function (btn) {
@@ -73,6 +83,8 @@
     });
 
     try { localStorage.setItem("lang", lang); } catch (e) {}
+
+    history.replaceState(null, "", "?lang=" + lang + location.hash);
 
     document.dispatchEvent(new CustomEvent("langchange", { detail: { lang: lang } }));
   }

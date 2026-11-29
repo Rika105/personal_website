@@ -10,6 +10,10 @@ window.I18N.en = {
   "ui.skip": "Skip to content",
   "ui.menu": "Menu",
   "ui.github": "View on GitHub",
+  "ui.home": "Home",
+  "ui.language": "Language",
+  "ui.primaryNav": "Main navigation",
+  "ui.pages": "Site sections",
   "footer.privacy": "No cookies, no trackers.",
 
   "home.photoAlt": "Portrait of Didar Amanbayev",
@@ -51,6 +55,7 @@ window.I18N.en = {
 
   "proj.meta": "Study projects of Didar Amanbayev with source code on GitHub.",
   "proj.intro": "Selected study projects. All code is on GitHub.",
+  "proj.listTitle": "Study projects",
   "p1.title": "Snake, Racer and Paint",
   "p1.text": "Three Python programs with Pygame: Snake with levels, walls and timed food; a racing game with coins, enemies and sound; a paint app with colour picker, shapes, eraser and fill.",
   "p2.title": "PhoneBook on PostgreSQL",
