@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="How to contact Didar Amanbayev." data-i18n-attr="content:contact.meta">
+  <title>Contact — Didar Amanbayev</title>
+</head>
+<body data-title-key="nav.contact">
+  <a class="skip-link" href="#main" data-i18n="ui.skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="index.html" aria-label="Home">didar@kbtu:~$<span class="cursor">&nbsp;</span></a>
+      <div class="header-right">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" lang="kk" aria-pressed="false">ҚАЗ</button>
+          <button type="button" lang="ru" aria-pressed="false">РУС</button>
+          <button type="button" lang="en" aria-pressed="true">ENG</button>
+        </div>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu" data-i18n="ui.menu" data-i18n-attr="aria-label:ui.menu">☰</button>
+      </div>
+      <nav id="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+          <li><a href="education.html" data-i18n="nav.education">Education</a></li>
+          <li><a href="activities.html" data-i18n="nav.activities">Hobbies &amp; achievements</a></li>
+          <li><a href="projects.html" data-i18n="nav.projects">Projects</a></li>
+          <li><a href="plans.html" data-i18n="nav.plans">Plans</a></li>
+          <li><a href="contact.html" aria-current="page" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <h1 data-i18n="nav.contact">Contact</h1>
+
+    <section class="reveal">
+      <p data-i18n="contact.intro">The easiest way to reach me is LinkedIn or the form below.</p>
+      <div class="inline-links">
+        <a href="https://www.linkedin.com/in/%D0%B4%D0%B8%D0%B4%D0%B0%D1%80-%D0%B0%D0%BC%D0%B0%D0%BD%D0%B1%D0%B0%D0%B5%D0%B2-15681b37a" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/Rika105" target="_blank" rel="noopener noreferrer" data-i18n="ui.github">View on GitHub</a>
+        <a href="mailto:d_amanbayev@kbtu.kz">d_amanbayev@kbtu.kz</a>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <form id="contact-form" class="contact-form" data-recipient="d_amanbayev@kbtu.kz" novalidate>
+        <div class="field">
+          <label for="field-name" data-i18n="form.name">Name</label>
+          <input type="text" id="field-name" name="name" maxlength="100" required data-err="err-name" autocomplete="name">
+          <div class="field-error" id="err-name" role="alert"></div>
+        </div>
+        <div class="field">
+          <label for="field-email" data-i18n="form.email">E-mail</label>
+          <input type="email" id="field-email" name="email" maxlength="100" required data-err="err-email" autocomplete="email">
+          <div class="field-error" id="err-email" role="alert"></div>
+        </div>
+        <div class="field">
+          <label for="field-message" data-i18n="form.message">Message</label>
+          <textarea id="field-message" name="message" maxlength="1000" required data-err="err-message"></textarea>
+          <div class="field-error" id="err-message" role="alert"></div>
+        </div>
+        <button type="submit" class="btn" data-i18n="form.send">Send</button>
+        <div class="form-notice" id="form-notice" role="status"></div>
+      </form>
+    </section>
+
+    <section class="reveal">
+      <h2 data-i18n="privacy.title">Privacy</h2>
+      <div class="list-card"><p data-i18n="privacy.text">This site uses no cookies, analytics or trackers. The contact form stores nothing — it only opens your e-mail app. Your language choice is saved only in your browser.</p></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="https://github.com/Rika105" target="_blank" rel="noopener noreferrer" data-i18n="ui.github">View on GitHub</a>
+      <a href="https://www.linkedin.com/in/%D0%B4%D0%B8%D0%B4%D0%B0%D1%80-%D0%B0%D0%BC%D0%B0%D0%BD%D0%B1%D0%B0%D0%B5%D0%B2-15681b37a" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="mailto:d_amanbayev@kbtu.kz">d_amanbayev@kbtu.kz</a>
+    </div>
+    <p class="privacy" data-i18n="footer.privacy">No cookies, no trackers.</p>
+    <p>© 2026</p>
+  </footer>
+
+  <script src="js/lang/en.js"></script>
+  <script src="js/lang/ru.js"></script>
+  <script src="js/lang/kk.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
